@@ -9,7 +9,7 @@ import { pathnames, type AppLocale } from "@/config/locales";
  * URLs, one-line summaries from approved metadata only. llms-full extends
  * each entry with the page's approved lead when available.
  */
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 function pathFor(locale: string, key: keyof typeof pathnames): string {
   // Guard against a doubled slash when the route key itself is "/".
@@ -22,7 +22,7 @@ export async function GET(): Promise<Response> {
   const locale: AppLocale = "en";
   setRequestLocale(locale);
 
-  const t = await getTranslations("metadata");
+  const t = await getTranslations({ locale, namespace: "metadata" });
   type Meta = { title: string; description: string };
   const metaFor = (key: string): Meta =>
     ({ title: t(`${key}.title`), description: t(`${key}.description`) }) as Meta;

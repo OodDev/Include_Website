@@ -20,6 +20,7 @@ ALTCHA proof-of-work anti-spam; consent manager; GDPR-by-design.
 pnpm install                 # pnpm 12.18 (packageManager field), Node 26 (.nvmrc)
 pnpm dev                     # dev server on :3000
 pnpm build                   # production build (output: standalone)
+pnpm build:static            # GitHub Pages export to out/ (needs NEXT_PUBLIC_SITE_URL; D23)
 pnpm typecheck               # tsc --noEmit
 pnpm lint                    # eslint .
 pnpm test                    # Vitest unit + integration (tests/unit, tests/integration)
@@ -117,7 +118,7 @@ report) is in `docs/`.
   (noindex, hidden in production builds). → ADR 0001.
 - **Rendering is static-first.** `generateStaticParams` + `setRequestLocale`;
   draft locales are served on English physical path segments via the custom
-  proxy in `src/proxy.ts` (beware: next-intl's localised-pathname rewrites
+  proxy in `src/proxy.server.ts` (beware: next-intl's localised-pathname rewrites
   redirect-loop in standalone builds). Localised pathnames switch on only
   when a locale is published. The same proxy hosts the optional **preview
   gate** (D19): when `PREVIEW_PASSWORD` is set (preview deployments only),
@@ -170,7 +171,7 @@ report) is in `docs/`.
   with constant-shape comparison, sets an httpOnly cookie, and never logs
   submitted values.
 - CSP starts Report-Only (ADR 0002) — when enabling new external origins,
-  write an ADR first. Security contact in `/.well-known/security.txt/route.ts`
+  write an ADR first. Security contact in `/.well-known/security.txt/route.server.ts`
   must stay owner-supplied.
 - `.env.example` documents names/descriptions only; never commit real envs.
 

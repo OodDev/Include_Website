@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/lib/i18n";
 
 /** Locale 500 boundary: server-only details stay in logs (§5 security-logs). */
 export default function LocaleError({ reset }: { error: unknown; reset: () => void }) {

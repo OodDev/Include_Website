@@ -50,7 +50,7 @@ never duplicate across locales.
 
 - No trailing slash; canonical slug form only (`results-and-tools`).
 - Slug changes should be handled with a permanent redirect map — add entries
-  in the proxy (`src/proxy.ts`) or hosting config at deploy time (§9.7).
+  in the proxy (`src/proxy.server.ts`) or hosting config at deploy time (§9.7).
 - News category archives are noindex (thin, filtered views) — the sitemap
   lists only canonical post URLs.
 

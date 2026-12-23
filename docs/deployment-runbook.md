@@ -17,6 +17,19 @@ Operational runbook for deploying and running the INCLUDE website.
 2. Contact form becomes operational only with ALTCHA key + mail config; keep
    both unset on preview environments so no mail is accidentally sent.
 
+## Deployment — GitHub Pages (chosen host, D23)
+
+- Domain: `includeproject.eu` (Hetzner, registration only). Static files only.
+- Publish: Actions → "Publish to GitHub Pages" → Run workflow.
+  `preview` = public but noindex; `production` = runs `check:launch`, then indexable.
+- Repo settings → Pages: source "GitHub Actions", custom domain `includeproject.eu`,
+  "Enforce HTTPS" once the certificate is issued.
+- DNS at Hetzner: apex `A` 185.199.108.153, 185.199.109.153, 185.199.110.153,
+  185.199.111.153; `www` `CNAME` → `ooddev.github.io.`
+- Not available on this host: contact form backend, preview password, response
+  security headers, `/api/health`. `*.server.ts(x)` files are left out of the build.
+- Local check: `NEXT_PUBLIC_SITE_URL=https://includeproject.eu pnpm build:static`.
+
 ## Deployment — Docker (any host)
 
 ```bash

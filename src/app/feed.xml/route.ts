@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
  * RSS feed for approved news posts (§9.6). Only published + human-reviewed
  * entries; every tag server-rendered, XML-escaped (XSS through feed §9.2).
  */
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 function escapeXml(value: string): string {
   return value
@@ -26,9 +26,9 @@ export async function GET(): Promise<Response> {
   setRequestLocale(locale);
 
   const posts = (await listNews(locale)).filter((p) => p.humanReviewed);
-  const t = await getTranslations("news");
-  const tNav = await getTranslations("header");
-  const tMeta = await getTranslations("metadata.news");
+  const t = await getTranslations({ locale, namespace: "news" });
+  const tNav = await getTranslations({ locale, namespace: "header" });
+  const tMeta = await getTranslations({ locale, namespace: "metadata.news" });
   const title = `${siteConfig.fullName} · ${tNav("navItems.news")}`;
   const lastBuild = posts[0] ? new Date(posts[0].date).toUTCString() : null;
 

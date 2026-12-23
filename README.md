@@ -165,4 +165,4 @@ team. It has its own dependencies, build and README — see
 - CSP starts Report-Only (ADR 0002) — new external origins require an ADR first.
 - Secret scanning via gitleaks in CI.
 
-Report vulnerabilities responsibly — see [`/.well-known/security.txt`](src/app/.well-known/security.txt/route.ts).
+Report vulnerabilities responsibly — see [`/.well-known/security.txt`](src/app/.well-known/security.txt/route.server.ts).

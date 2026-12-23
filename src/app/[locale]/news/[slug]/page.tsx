@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
-import { locales, type AppLocale } from "@/config/locales";
+import { buildLocales, defaultLocale, EMPTY_EXPORT_SLUG, exportableParams, type AppLocale } from "@/config/locales";
 import { Link } from "@/lib/i18n";
 import { getNewsPost, listNews } from "@/lib/content/loader";
 import { BreadcrumbSection } from "@/components/layout/Breadcrumbs";
@@ -15,11 +15,11 @@ import { isProductionSite } from "@/env";
 export async function generateStaticParams() {
   // Empty news data is a valid state: no posts, no params, route 404s live.
   const params: { locale: string; slug: string }[] = [];
-  for (const locale of locales) {
+  for (const locale of buildLocales) {
     const posts = await listNews(locale as AppLocale);
     for (const p of posts) params.push({ locale, slug: p.slug });
   }
-  return params;
+  return exportableParams(params, { locale: defaultLocale, slug: EMPTY_EXPORT_SLUG });
 }
 
 export async function generateMetadata({

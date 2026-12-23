@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/env";
 
+export const dynamic = "force-static";
+
 /**
  * PWA manifest — static subset until the owner supplies real logo assets.
  * No screenshots/shortcuts invented (§2.4, §0.4.2).

@@ -1,0 +1,57 @@
+name: Publish to GitHub Pages
+
+# Manual only: publishing is an owner decision (AGENTS.md hard rule 6).
+#   preview    → public but noindex, legal drafts visible with their banner
+#   production → indexable; runs the launch gate first and stops if it fails
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: preview = noindex, production = launch gate + indexable
+        type: choice
+        options: [preview, production]
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE_ENV: ${{ inputs.mode }}
+  NEXT_PUBLIC_SITE_URL: https://includeproject.eu
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Launch gate
+        if: inputs.mode == 'production'
+        run: pnpm check:launch
+      - run: pnpm check:content && pnpm check:placeholders
+      - run: pnpm build:static
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

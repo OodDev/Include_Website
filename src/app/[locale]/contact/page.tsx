@@ -38,7 +38,8 @@ export default async function ContactPage({
     hero: { title: string; lead: string; sub?: string };
   };
 
-  const sp = await searchParams;
+  // A static export has no request, hence no query string to read.
+  const sp = process.env.STATIC_EXPORT === "1" ? {} : await searchParams;
   // Deep link from "I am a company" CTA pre-selects the audience (§6.6).
   const audienceParam = typeof sp.type === "string" ? sp.type : undefined;
   const defaultAudience = audienceParam === "company" ? "company" : undefined;

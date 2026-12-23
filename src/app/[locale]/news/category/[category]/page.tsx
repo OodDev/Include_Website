@@ -26,6 +26,10 @@ export const categories = [
   "policy-advocacy",
 ] as const;
 
+export function generateStaticParams() {
+  return categories.map((category) => ({ category }));
+}
+
 export type Category = (typeof categories)[number];
 
 export async function generateMetadata({

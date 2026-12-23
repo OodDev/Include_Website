@@ -12,6 +12,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { webPageSchema, breadcrumbSchema, JsonLd } from "@/lib/seo/schemaorg";
 import { Prose } from "@/components/seo/Prose";
 import { features } from "@/config/site";
+import { EMPTY_EXPORT_SLUG, exportableParams } from "@/config/locales";
 import type { IconId } from "@/components/brand/Icon";
 import type { Resource } from "@/lib/content/types";
 
@@ -30,10 +31,11 @@ function hasDetailCopy(r: Resource, locale: string): boolean {
 }
 
 export async function generateStaticParams() {
-  return (await listResources())
+  const params = (await listResources())
     .filter((r) => r.status !== "planned" && hasDetailCopy(r, "en"))
     .filter((r) => !r.needsClientApproval || features.protocolResource)
     .map((r) => ({ slug: r.slug }));
+  return exportableParams(params, { slug: EMPTY_EXPORT_SLUG });
 }
 
 export async function generateMetadata({

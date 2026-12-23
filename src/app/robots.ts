@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { env, isProductionSite } from "@/env";
 
+export const dynamic = "force-static";
+
 /**
  * robots.txt (§9.3): full crawl in production; times out development/preview
  * with noindex semantics so preview sites are never indexed by accident.

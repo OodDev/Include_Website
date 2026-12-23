@@ -64,7 +64,7 @@ export function defaultOg({
     locale: locale === "en" ? "en" : locale,
     type,
     url,
-    images: [{ url: `${SITE_URL}/og${route === "/" ? "" : route}`, width: 1200, height: 630, alt: siteConfig.fullName }],
+    images: [{ url: `${SITE_URL}/og${route === "/" ? "/home" : route}.png`, width: 1200, height: 630, alt: siteConfig.fullName }],
     ...(publishedAt ? { publishedTime: publishedAt } : {}),
   };
 }

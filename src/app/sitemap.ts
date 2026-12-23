@@ -6,6 +6,8 @@ import { loadPage } from "@/lib/content/pages";
 import { listNews } from "@/lib/content/loader";
 import type { AppLocale } from "@/config/locales";
 
+export const dynamic = "force-static";
+
 /**
  * XML sitemap (§9.3): published locales and human-reviewed, indexable routes
  * only. Draft legal pages, glossary (flag off) and category filter hubs are

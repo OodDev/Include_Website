@@ -37,7 +37,7 @@ src/
 │  ├─ og/[[...path]]/route.tsx               OG image (ImageResponse)
 │  ├─ feed.xml/route.ts  llms.txt/ llms-full.txt/ sitemap.ts robots.ts
 │  ├─ manifest.tsx icon.svg not-found.tsx
-│  └─ .well-known/security.txt/route.ts
+│  └─ .well-known/security.txt/route.server.ts
 ├─ components/  brand/ layout/ sections/ seo/
 ├─ features/    consent/ contact/ newsletter/ legal/
 ├─ lib/         content/ contact/ i18n/ mail/ security/ seo/ utils/
@@ -61,7 +61,7 @@ messages/{en,it,pt,es,el}.json
   unreviewed state; `lang` attribute matches the UI language. Localised
   pathnames (`/it/il-progetto`) switch on only when a locale is published
   (§2.3 #2).
-- `src/proxy.ts` (Next 16 proxy = middleware) does locale negotiation and
+- `src/proxy.server.ts` (Next 16 proxy = middleware) does locale negotiation and
   serves draft locales on English paths — bypassing next-intl's localised
   pathname rewrites, which would redirect-loop in standalone mode.
 - Runtime-dependent routes: `/api/*`, OG image, feedback files (`sitemap` is

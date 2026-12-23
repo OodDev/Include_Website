@@ -1,23 +1,39 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
+import { categories } from "@/app/[locale]/news/category/[category]/page";
+import { buildLocales, pathnames } from "@/config/locales";
+import { listNews } from "@/lib/content/loader";
 
 /**
  * OG image generator (§9.1). Route: /og/... matching the canonical path of the
- * page, e.g. /og/the-project → 1200×630 PNG. Neutral brand treatment only:
+ * page, e.g. /og/the-project.png → 1200×630 PNG (home: /og/home.png). Neutral brand treatment only:
  * typographic composition + the petro palette from tokens.css — no logo until
  * the owner ships real assets (§2.4.2, no-fabrication).
  */
 export const runtime = "nodejs";
 
-// Re-validate rarely; og images change only with copy updates.
-export const revalidate = 3600;
+// Prerendered at build: images change only with copy updates. The .png suffix
+// gives static hosts (GitHub Pages) the right content type.
+export const dynamic = "force-static";
+
+export async function generateStaticParams(): Promise<{ path: string[] }[]> {
+  const news = (await Promise.all(buildLocales.map((l) => listNews(l)))).flat();
+  const routes = [
+    "/home",
+    ...Object.keys(pathnames).filter((r) => r !== "/" && !r.includes("[")),
+    ...categories.map((c) => `/news/category/${c}`),
+    ...new Set(news.map((p) => `/news/${p.slug}`)),
+  ];
+  return routes.map((r) => ({ path: `${r}.png`.split("/").filter(Boolean) }));
+}
 
 export async function GET(_request: NextRequest, ctx: { params: Promise<{ path?: string[] }> }) {
   const { path } = await ctx.params;
 
   // Human label derived from the path — no translating at image time since
   // messages would need a request context. The brand wordmark carries meaning.
-  const label = path?.length ? decodeURIComponent(path[path.length - 1]!).replace(/-/g, " ") : "";
+  const last = path?.length ? decodeURIComponent(path[path.length - 1]!).replace(/\.png$/, "") : "";
+  const label = last === "home" ? "" : last.replace(/-/g, " ");
 
   return new ImageResponse(
     (

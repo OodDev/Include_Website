@@ -5,6 +5,7 @@ import { Icon } from "@/components/brand/Icon";
 import { ReadyLabel } from "@/components/brand/ReadyLabel";
 import { StatusChip } from "@/components/ui/Chip";
 import { features } from "@/config/site";
+import { Link } from "@/lib/i18n";
 import { listResources } from "@/lib/content/data";
 import { localisedField } from "@/lib/utils/i18nEntry";
 
@@ -39,7 +40,7 @@ export async function AudienceCards({
         <h2 className="text-h2 font-semibold">{t("audienceTitle")}</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {cards.map((c, i) => (
-            <a
+            <Link
               key={c.title}
               href={c.route}
               className={`group flex flex-col rounded-card-lg border border-slate/15 border-b-[5px] bg-white p-6
@@ -55,7 +56,7 @@ export async function AudienceCards({
                 {tCard} →
               </p>
               <span className="sr-only">{tCard}</span>
-            </a>
+            </Link>
           ))}
         </div>
       </Container>

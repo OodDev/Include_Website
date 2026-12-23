@@ -9,6 +9,23 @@ export type AppLocale = (typeof locales)[number];
 /** Locales whose *every* page is complete and humanReviewed. */
 export const publishedLocales: AppLocale[] = ["en"];
 
+/**
+ * Locales to prerender. A static export (GitHub Pages) is public as a whole,
+ * so unreviewed draft locales must not be generated there at all.
+ */
+export const buildLocales: readonly AppLocale[] =
+  process.env.STATIC_EXPORT === "1" ? publishedLocales : locales;
+
+/**
+ * `output: "export"` rejects a dynamic route with zero params, although "no
+ * posts yet" is a valid state. The stand-in slug renders notFound() and
+ * scripts/build-static.ts deletes its files.
+ */
+export const EMPTY_EXPORT_SLUG = "__empty__";
+export function exportableParams<T extends { slug: string }>(params: T[], empty: T): T[] {
+  return process.env.STATIC_EXPORT === "1" && params.length === 0 ? [empty] : params;
+}
+
 /** Source-of-truth / default locale. */
 export const defaultLocale: AppLocale = "en";
 
