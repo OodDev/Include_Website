@@ -33,7 +33,7 @@ src/
 │  │  ├─ contact/  glossary/  privacy-policy/ cookie-policy/
 │  │  ├─ accessibility/ legal-notice/  error.tsx not-found.tsx
 │  │  └─ dev/design-system/  (noindex, hidden when SITE_ENV=production)
-│  ├─ api/{health,altcha,contact}/route.ts   machine endpoints
+│  ├─ api/{health,altcha,contact}/route.server.ts   machine endpoints
 │  ├─ og/[[...path]]/route.tsx               OG image (ImageResponse)
 │  ├─ feed.xml/route.ts  llms.txt/ llms-full.txt/ sitemap.ts robots.ts
 │  ├─ manifest.tsx icon.svg not-found.tsx
@@ -42,7 +42,7 @@ src/
 ├─ features/    consent/ contact/ newsletter/ legal/
 ├─ lib/         content/ contact/ i18n/ mail/ security/ seo/ utils/
 ├─ config/      brand.ts locales.ts navigation.ts site.ts
-├─ env.ts, proxy.ts
+├─ env.ts, proxy.server.ts
 content/
 ├─ pages/{en,it}/*.mdx      page copy (approved EN; IT drafts)
 ├─ legal/{en,it}/*.mdx      legal drafts (humanReviewed flags)
@@ -64,8 +64,9 @@ messages/{en,it,pt,es,el}.json
 - `src/proxy.server.ts` (Next 16 proxy = middleware) does locale negotiation and
   serves draft locales on English paths — bypassing next-intl's localised
   pathname rewrites, which would redirect-loop in standalone mode.
-- Runtime-dependent routes: `/api/*`, OG image, feedback files (`sitemap` is
-  prerendered; `og`, `feed`, `llms*` dynamic).
+- Runtime-dependent routes: `/api/*` and `security.txt` only. OG images,
+  `sitemap`, `robots`, `feed` and `llms*` are prerendered, so
+  `NEXT_PUBLIC_SITE_URL` must be set at build time.
 
 ## Data flow
 

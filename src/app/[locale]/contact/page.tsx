@@ -47,7 +47,8 @@ export default async function ContactPage({
   const tMeta = await getTranslations("metadata.contact");
   // Availability gate: the form is offered only when BOTH the challenge key
   // and a delivery adapter exist (never a silently dropped message, §6.9).
-  const operational = altchaConfigured() && mailConfigured();
+  // A static export has no server to receive it, whatever the build env holds.
+  const operational = process.env.STATIC_EXPORT !== "1" && altchaConfigured() && mailConfigured();
 
   return (
     <>

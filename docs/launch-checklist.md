@@ -32,7 +32,7 @@ release.
       `status: published`, `humanReviewed: true` in `content/legal/<locale>/*.mdx`
       (EN required at launch; IT with the IT launch)
 - [ ] Cookie policy matches the shipped consent implementation (§11.2)
-- [ ] Accessibility statement contact route chosen (replaces TODO in MDX)
+- [ ] Accessibility statement contact route chosen (replaces the "still to be confirmed" text in MDX)
 - [ ] At least one page per key route reaches QA review (no placeholder copy)
 - [ ] Contact form tested end-to-end with real ALTCHA + real mailbox
 
@@ -45,7 +45,7 @@ release.
 - [ ] CSP Enforcement: triage Report-Only violations, then remove Report-Only
       (ADR 0002) — include consent-gated hosts only if integrations approved
 - [ ] Production env var set; SITE_ENV=production (indexable pages)
-- [ ] Docker or Vercel deployment live + `/api/health` monitored
+- [ ] GitHub Pages deployment live (D23); no `/api/health` on this host
 - [ ] HSTS enabled at edge; www↔apex redirect verified
 - [ ] `robots.txt` + `sitemap.xml` + `feed.xml` + `llms.txt` reachable and
       correct on production origin

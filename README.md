@@ -120,7 +120,8 @@ The image copies `content/` into the runtime (loaders read it at runtime), expos
 
 ## Deployment
 
-- **Vercel** (preferred): preview deployments may set `PREVIEW_PASSWORD` to enable the preview gate; production never sets it.
+- **GitHub Pages** (production host, D23): static export via the manual "Publish to GitHub Pages" workflow. See [`docs/deployment-runbook.md`](docs/deployment-runbook.md).
+- **Vercel**: preview deployments may set `PREVIEW_PASSWORD` to enable the preview gate; production never sets it.
 - **Standalone Node**: after `pnpm build`, copy `public/` and `.next/static` into `.next/standalone/`, then `PORT=3000 node .next/standalone/server.js`. (Do not use `pnpm start` against a standalone build.)
 
 ## Project structure
@@ -137,7 +138,7 @@ src/
 content/             # MDX pages + YAML data (source of truth for copy)
 messages/            # per-locale UI strings
 review-portal/       # separate client change-request app (own package.json)
-docs/                # decisions (D01–D22), owner inputs, runbooks, SEO, ROPA
+docs/                # decisions (D01–D23), owner inputs, runbooks, SEO, ROPA
 ```
 
 Layer boundaries: `components` → `features` → `lib` → `config`; tests import through the `@/` alias.
@@ -151,7 +152,7 @@ team. It has its own dependencies, build and README — see
 
 - [`INSTRUCTIONS.md`](INSTRUCTIONS.md) — full project specification
 - [`AGENTS.md`](AGENTS.md) — guidance for AI coding agents working on this repo
-- [`docs/decisions.md`](docs/decisions.md) — recorded design/architecture decisions (D01–D22)
+- [`docs/decisions.md`](docs/decisions.md) — recorded design/architecture decisions (D01–D23)
 - [`docs/owner-inputs.md`](docs/owner-inputs.md) — checklist of gated owner-supplied data
 - [`docs/`](docs/) — execution docs: architecture, SEO, privacy/ROPA, runbook, launch checklist
 

@@ -1,7 +1,9 @@
-
+import type { Metadata } from "next";
 import Link from "next/link";
 import { defaultLocale } from "@/config/locales";
 import "@/styles/globals.css";
+
+export const metadata: Metadata = { title: "Page not found · INCLUDE" };
 
 /** Global 404 fallback for paths outside locale routing (assets, deep links). */
 export default function GlobalNotFound() {

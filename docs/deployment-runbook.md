@@ -20,7 +20,8 @@ Operational runbook for deploying and running the INCLUDE website.
 ## Deployment — GitHub Pages (chosen host, D23)
 
 - Domain: `includeproject.eu` (Hetzner, registration only). Static files only.
-- Publish: Actions → "Publish to GitHub Pages" → Run workflow.
+- Publish: Actions → "Publish to GitHub Pages" → Run workflow, from `main`
+  (the button appears once `pages.yml` is on the default branch).
   `preview` = public but noindex; `production` = runs `check:launch`, then indexable.
 - Repo settings → Pages: source "GitHub Actions", custom domain `includeproject.eu`,
   "Enforce HTTPS" once the certificate is issued.
