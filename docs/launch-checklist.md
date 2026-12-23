@@ -4,6 +4,8 @@ Go-live gate for the INCLUDE website. Working state = ☐; ✅ = done with
 evidence/owner sign-off. `pnpm check:launch` must pass before tagging a
 release.
 
+Short Italian list of what is still open: [da-fare-prima-del-lancio.md](da-fare-prima-del-lancio.md).
+
 ## Owner inputs (docs/owner-inputs.md)
 
 - [ ] Identity of legal controller (assumed Bene Futuro srl — **confirm**)
@@ -14,7 +16,7 @@ release.
       must include a way to COUNT website visitors (even a minimal
       privacy-friendly counter). Currently the site ships with NO analytics
       by design; implement + verify only when going officially online.
-- [ ] Production origin (`NEXT_PUBLIC_SITE_URL`) + DNS control
+- [x] Production origin (`https://includeproject.eu`) + DNS control (2026-12-23)
 - [ ] Approved consent/banner wording sign-off (legally reviewed)
 - [ ] Associated partners: names/logos if they should be published
 
